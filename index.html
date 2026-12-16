@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="리센느빵 포카 도감">
+<meta property="og:description" content="CU 405빵 리센느 포토카드 1차·2차 체크 도감">
+<meta property="og:image" content="https://dtzh62.github.io/rescene-bread/thumb.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="thumb.png">
+<title>리센느빵 포카 도감</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1a1016);--ink:light-dark(#2a1620,#f7e9ef);--mute:light-dark(#7d6470,#bfa3b0);
+--pink:#e96387;--band:light-dark(#e96387,#5a1f33);--card:light-dark(#fbeef2,#2a1a22);--line:light-dark(#f0d4de,#3b2630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+header{background:var(--band);color:#fff;padding:28px 16px 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(32px,6vw,52px)/1.05 Jua,sans-serif;margin:0 0 6px}
+.sub{margin:0 0 18px;opacity:.92;font-size:15px}
+.tabs{display:flex;gap:6px}
+.tabs button{border:0;background:rgb(255 255 255/.18);color:#fff;padding:12px 20px;border-radius:14px 14px 0 0;font:400 20px Jua,sans-serif;min-height:48px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs small{font:500 13px "Noto Sans KR",sans-serif;margin-left:6px;opacity:.8}
+main{padding:20px 16px 60px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start;margin-bottom:18px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.big{font:400 56px/1 Jua,sans-serif;color:var(--pink)}
+.big span{font-size:24px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;background:none;border:0;padding:4px 6px;border-radius:10px;text-align:left;min-height:36px}
+.bar[aria-pressed=true]{background:var(--card)}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:6px}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.view{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--card)}
+.view[hidden]{display:none}
+.view b{color:var(--pink)}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
+.reset{font-size:13px;min-height:36px;padding:6px 12px;color:#8a7f86}
+.reset.arm{border-color:#e05a6a;background:#e05a6a;color:#fff}
+.chip[aria-pressed=true]{border-color:var(--pink);background:var(--pink);color:#fff}
+.friends{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.friends[hidden]{display:none}
+h2{font:400 26px Jua,sans-serif;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .dot{width:14px;height:14px;border-radius:50%}
+h2 small{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.c{position:relative;display:flex;flex-direction:column;border:0;padding:0;background:none;text-align:left}
+.c.land{grid-column:span 2}
+.f{position:relative;aspect-ratio:55/85;border-radius:14px;overflow:hidden;border:4px solid transparent;transition:border-color .15s,box-shadow .15s}
+.land .f{aspect-ratio:85/55}
+.f img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(5px) grayscale(.4) brightness(1.05);transform:scale(1.12);transition:filter .25s,transform .25s}
+.c.on .f img{filter:none;transform:none}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;color:#fff;font:400 18px/1.2 Jua,sans-serif}
+.ph span{text-shadow:0 1px 6px rgb(0 0 0/.25)}
+.no{position:absolute;left:8px;top:8px;background:rgb(0 0 0/.45);color:#fff;font:700 12px/1 "Noto Sans KR",sans-serif;padding:5px 7px;border-radius:8px}
+.c.on .f{border-color:var(--k);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--k),0 6px 18px rgb(0 0 0/.18);}
+.c.on .f::after{content:"✓";position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font:700 16px/1 sans-serif}
+.cap{font-size:14px;font-weight:500;margin:8px 2px 0;line-height:1.3}
+.want{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#ff8a00;border-radius:6px;padding:2px 6px;margin-top:4px}
+.ro .c{cursor:default}
+.cnt{position:absolute;right:6px;bottom:6px;background:#2a1620;color:#fff;font:700 13px/1 "Noto Sans KR",sans-serif;padding:5px 8px;border-radius:9px;box-shadow:0 0 0 2px #fff}
+.dup{display:flex;align-items:center;gap:6px;margin:6px 2px 0;font-size:13px;color:var(--mute)}
+.dup button{min-width:34px;min-height:34px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font:700 16px/1 sans-serif;color:var(--ink,#2a1620)}
+.dup b{min-width:4.2em;text-align:center;font-weight:700;color:#2a1620}
+.dup .add{min-width:0;padding:0 10px;font:500 13px "Noto Sans KR",sans-serif;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools .chip{font-size:13px;min-height:36px;padding:6px 12px}
+.dupsum{color:#2a1620;font-weight:700}
+footer{color:var(--mute);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1620;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>리센느빵 포카 도감</h1>
+<p class="sub">CU 405빵 콜라보 포토카드 · 가진 카드를 누르면 선명해져요</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" data-s="1" aria-selected="true">1차<small>27종</small></button>
+<button role="tab" id="t2" data-s="2" aria-selected="false">2차<small>28종</small></button>
+</div>
+</div></header>
+<main><div class="wrap">
+<div class="view" id="view" hidden></div>
+<div class="friends" id="friends" hidden></div>
+<section class="top">
+<div><div class="big" id="big">0<span> / 27</span></div><p class="note" id="dupline"></p><p class="note" id="status">불러오는 중…</p><div class="tools"><button class="chip" id="duponly" data-do="1" aria-pressed="false">중복만 보기</button><button class="chip reset" id="reset" data-r="1">1차 초기화</button></div></div>
+<div class="bars" id="bars"></div>
+</section>
+<div id="list"></div>
+<footer>카드 이름·구성·사진은 팬 정리 사이트(센둥이 팬에디션)에서 가져왔고, 2차는 22장을 번개장터 실물 사진으로 바꿨어요(2·3·7·14·27·28번은 깨끗한 실물 사진을 못 찾아 팬 사이트 사진 그대로예요). 공식 발표와 다를 수 있어요. 흐린 카드는 아직 없는 카드, 선명한 카드는 가진 카드예요.</footer>
+</div></main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const M=[{n:"원이",c:"#f286a8"},{n:"제나",c:"#f57fae"},{n:"리브",c:"#3fbfae"},{n:"미나미",c:"#e0a93a"},{n:"메이",c:"#6fa3e6"}];
+const S1=["파이리 원이","이뻐? 원이","하트 원이","오뇸뇸 원이","증사 제나","흠? 제나","하트 제나","욥움움 제나","더블하트 리브","우하트 리브","좌하트 리브","아냥냥 리브","야호 미나미","반하트 미나미","풀하트 미나미","빵 든 미나미","메갓 윙크","메갓 핫걸","메갓 반하트","메갓 소두","리트와 메트","별이와 원이","편순이 원이와 까엉이","까미원","레고 손을 한 센둥이","일반 단체 사진","시그니처 포즈 단체 사진"];
+const S2=["원이 머리위 하트","원이 빵먹으면 마음이 빵","화이또 원이","모여라 리마인 원이","화이또 제나","제나의 하트를 받아라","제나의 지금 몇시지?","제나의 리마인 모여라","리브의 리마인 모여라","리브의 지금 몇시지?","리브의 쌍볼 하트","리브의 쌍따봉","미나미의 쌍볼 하트","미나미의 나여 나","미나미의 하트","미나미의 모여라 리마인","메이시","메갓의 쌍 따봉","메갓의 쌍볼 하트","메갓의 모여 리마인","너도 나도 좋은 그립감","하트 재탕 아입니다","리트메트 가능중","턱과 볼의 조화","갤럭시 쓰세요","빵레르기 파~!","볼하트 메이들리","모두 혈당 스파이크"];
+const SETS={1:{names:S1,extra:{n:"스페셜",c:"#f5a623"},land:[22,23,24,25,26]},2:{names:S2,extra:{n:"유닛 · 단체",c:"#a77cf0"},land:[20,21,22,23,24,25,26,27]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS="rescene-bread-v1";
+let season=1,filter=-1,me=null,db=null,user=null,mine={s1:[],s2:[],d1:{},d2:{}},others={},dupOnly=false,viewing=null,names={},pending=null,writing=false;
+try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v&&Array.isArray(v.s1))mine=clean(v)}catch(e){}
+
+function cleanD(d,own){const o={};if(d&&typeof d==="object")for(const k in d){const i=+k,n=d[k];if(Number.isInteger(i)&&own.includes(i)&&Number.isInteger(n)&&n>0)o[i]=Math.min(n,99)}return o}
+function clean(v){const s1=Array.isArray(v.s1)?v.s1.filter(Number.isInteger):[],s2=Array.isArray(v.s2)?v.s2.filter(Number.isInteger):[];return{s1,s2,d1:cleanD(v.d1,s1),d2:cleanD(v.d2,s2)}}
+const dupTotal=(o,s)=>Object.values(o["d"+s]||{}).reduce((a,b)=>a+b,0);
+const groupOf=(s,i)=>i<20?Math.floor(i/4):5;
+const colorOf=(s,i)=>i<20?M[Math.floor(i/4)].c:SETS[s].extra.c;
+const shown=()=>viewing?others[viewing]||{s1:[],s2:[],d1:{},d2:{}}:mine;
+
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
+
+function setReset(){const b=$("reset");b.hidden=!!viewing;b.classList.toggle("arm",!!setReset.arm);b.textContent=setReset.arm?`정말 ${season}차를 다 지울까요? 한 번 더 누르기`:`${season}차 초기화`}
+function render(){setReset();
+ const sh=shown(),set=SETS[season],own=new Set(sh["s"+season]),myOwn=new Set(mine["s"+season]),dd=sh["d"+season]||{};
+ const dn=dupTotal(sh,season);
+ $("duponly").setAttribute("aria-pressed",dupOnly);$("duponly").textContent=dupOnly?"전체 보기":`중복만 보기 (${dn})`;
+ const groups=[...M,set.extra];
+ $("big").innerHTML=own.size+"<span> / "+set.names.length+"</span>";
+ $("dupline").innerHTML=dn?`<span class="dupsum">중복 ${dn}장</span> · ${Object.keys(dd).length}종`:"중복 카드 없음";
+ $("bars").innerHTML=groups.map((g,gi)=>{
+  const ids=set.names.map((_,i)=>i).filter(i=>groupOf(season,i)===gi);
+  const have=ids.filter(i=>own.has(i)).length;
+  return `<button class="bar" data-g="${gi}" aria-pressed="${filter===gi}"><span>${esc(g.n)}</span><i><b style="width:${have/ids.length*100}%;background:${g.c}"></b></i><em>${have}/${ids.length}</em></button>`}).join("");
+ $("list").className=viewing?"ro":"";
+ $("list").innerHTML=(dupOnly&&!dn?`<p class="note" style="margin:24px 0">${viewing?"이 친구는":"아직"} ${season}차 중복 카드가 없어요.</p>`:"")+groups.map((g,gi)=>{
+  if(filter>=0&&filter!==gi)return"";
+  const all=set.names.map((_,i)=>i).filter(i=>groupOf(season,i)===gi);
+  const ids=dupOnly?all.filter(i=>dd[i]):all;if(!ids.length)return"";
+  const have=all.filter(i=>own.has(i)).length;
+  return `<h2><span class="dot" style="background:${g.c}"></span>${esc(g.n)}<small>${have}/${all.length}</small></h2><div class="grid">${ids.map(i=>{
+   const k=colorOf(season,i),land=set.land.includes(i);
+   const art=`<img src="img/s${season}/${i}.jpg?v=10" alt="" loading="lazy">`;
+   const want=viewing&&own.has(i)&&!myOwn.has(i)?`<span class="want">나 없음${dd[i]?" · 교환 가능":""}</span>`:"";
+   const n=dd[i]||0,cnt=n?`<span class="cnt">중복 ${n}</span>`:"";
+   const step=!viewing&&own.has(i)?(n?`<div class="dup"><button data-dm="${i}" aria-label="${esc(set.names[i])} 중복 빼기">−</button><b>중복 ${n}장</b><button data-dp="${i}" aria-label="${esc(set.names[i])} 중복 더하기">+</button></div>`:`<div class="dup"><button class="add" data-dp="${i}">+ 중복 추가</button></div>`):"";
+   return `<div class="c${own.has(i)?" on":""}${land?" land":""}" style="--k:${k}"><button class="f" data-i="${i}" aria-pressed="${own.has(i)}" aria-label="${esc(set.names[i])}" ${viewing?"disabled":""} style="padding:0;background:var(--card);width:100%">${art}<span class="no">${i+1}</span>${cnt}</button><div class="cap">${esc(set.names[i])}</div>${step}${want}</div>`}).join("")}</div>`}).join("");
+ renderView();
+}
+
+async function renderView(){
+ const v=$("view"),fr=$("friends"),ids=Object.keys(others).filter(id=>id!==me);
+ if(!db||!ids.length){fr.hidden=true}else{
+  let ps={};try{ps=await user.profiles(ids)}catch(e){}
+  ids.forEach(id=>names[id]=(ps[id]&&ps[id].name)||"친구");
+  fr.hidden=false;
+  fr.innerHTML=`<button class="chip" data-v="" aria-pressed="${!viewing}">내 도감 ${mine.s1.length+mine.s2.length}</button>`+ids.map(id=>{const o=others[id];return `<button class="chip" data-v="${esc(id)}" aria-pressed="${viewing===id}">${esc(names[id])} ${(o.s1||[]).length+(o.s2||[]).length}</button>`}).join("");
+ }
+ if(viewing){v.hidden=false;v.innerHTML=`<span><b>${esc(names[viewing]||"친구")}</b>님 도감을 보는 중이에요 · <span class="want">나 없음</span> 표시는 교환해 볼 만한 카드</span><button class="chip" data-v="">내 도감으로</button>`}else v.hidden=true;
+}
+
+function status(t){$("status").textContent=t}
+
+async function save(){
+ try{localStorage.setItem(LS,JSON.stringify(mine))}catch(e){}
+ if(!db||!me)return;
+ pending=true;if(writing)return;
+ writing=true;
+ while(pending){pending=false;
+  try{await db.doc("owned/"+me).set({s1:mine.s1,s2:mine.s2,d1:mine.d1,d2:mine.d2,at:Date.now()})}catch(e){toast("저장이 안 됐어요. 권한을 확인해 주세요");break}}
+ writing=false;
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.do){dupOnly=!dupOnly;render();return}
+ if((t.dataset.dp!=null||t.dataset.dm!=null)&&!viewing){
+  const i=+(t.dataset.dp??t.dataset.dm),dk="d"+season,d={...mine[dk]};
+  d[i]=(d[i]||0)+(t.dataset.dp!=null?1:-1);if(d[i]<=0)delete d[i];if(d[i]>99)d[i]=99;
+  mine={...mine,[dk]:d};render();save();return}
+ if(t.dataset.r){
+  if(!setReset.arm){setReset.arm=true;setReset();clearTimeout(setReset.t);setReset.t=setTimeout(()=>{setReset.arm=false;setReset()},4000);return}
+  setReset.arm=false;clearTimeout(setReset.t);
+  const k="s"+season;mine={...mine,[k]:[],["d"+season]:{}};render();save();toast(`${season}차 체크를 모두 지웠어요`);return}
+ if(t.dataset.s){setReset.arm=false;dupOnly=false;season=+t.dataset.s;filter=-1;document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b===t));render();return}
+ if(t.dataset.g!=null){const g=+t.dataset.g;filter=filter===g?-1:g;render();return}
+ if(t.dataset.v!=null){viewing=t.dataset.v||null;render();return}
+ if(t.dataset.i!=null&&!viewing){
+  const i=+t.dataset.i,k="s"+season,a=new Set(mine[k]);
+  const dk="d"+season,d={...mine[dk]};
+  if(a.has(i)){if(d[i]){toast("중복이 있는 카드예요. 먼저 중복을 0으로 줄여 주세요");return}a.delete(i)}else a.add(i);
+  mine={...mine,[k]:[...a].sort((x,y)=>x-y),[dk]:d};render();save();
+ }
+});
+
+render();
+status("이 기기에만 저장 중");
+
+(async()=>{
+ const c=window.claude;if(!c||!c.use){status("이 휴대폰(브라우저)에만 저장돼요");return}
+ const timer=setTimeout(()=>status("서버 연결이 느려요 · 이 기기에 먼저 저장돼요"),10000);
+ try{
+  [db,user]=await Promise.all([c.use("db"),c.use("user")]);
+  if(!db||!user){clearTimeout(timer);status("로그인하면 친구들과 같이 볼 수 있어요 · 지금은 이 기기에만 저장");return}
+  me=await user.id();
+  let first=true;
+  db.collection("owned").onSnapshot(snap=>{
+   clearTimeout(timer);
+   const o={};snap.docs.forEach(d=>{const v=d.data();o[d.id]=clean(v)});
+   others=o;
+   if(first&&!snap.metadata?.fromCache){first=false;
+    if(o[me])mine=o[me];else if(mine.s1.length||mine.s2.length)save();
+   }
+   status("자동 저장돼요 · 친구들도 내 도감을 볼 수 있어요");render();
+  },()=>{clearTimeout(timer);status("서버에 못 붙었어요 · 이 기기에만 저장")});
+  render();
+ }catch(e){clearTimeout(timer);status("이 기기에만 저장돼요")}
+})();
+}
+</script>
+</body>
+</html>
