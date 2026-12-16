@@ -99,7 +99,7 @@ footer{color:var(--mute);font-size:13px;margin-top:40px;border-top:1px solid var
 <div class="bars" id="bars"></div>
 </section>
 <div id="list"></div>
-<footer>카드 이름·구성·사진은 팬 정리 사이트(센둥이 팬에디션)에서 가져왔고, 2차는 22장을 번개장터 실물 사진으로 바꿨어요(2·3·7·14·27·28번은 깨끗한 실물 사진을 못 찾아 팬 사이트 사진 그대로예요). 공식 발표와 다를 수 있어요. 흐린 카드는 아직 없는 카드, 선명한 카드는 가진 카드예요.</footer>
+<footer>카드 이름·구성·사진은 팬 정리 사이트(센둥이 팬에디션)에서 가져왔고, 2차는 20장을 번개장터 실물 사진으로 바꿨어요(2·3·7·14·15·24·27·28번은 깨끗한 실물 사진을 못 찾아 팬 사이트 사진 그대로예요). 공식 발표와 다를 수 있어요. 흐린 카드는 아직 없는 카드, 선명한 카드는 가진 카드예요.</footer>
 </div></main>
 <div class="toast" id="toast"></div>
 <script>
@@ -143,7 +143,7 @@ function render(){setReset();
   const have=all.filter(i=>own.has(i)).length;
   return `<h2><span class="dot" style="background:${g.c}"></span>${esc(g.n)}<small>${have}/${all.length}</small></h2><div class="grid">${ids.map(i=>{
    const k=colorOf(season,i),land=set.land.includes(i);
-   const art=`<img src="img/s${season}/${i}.jpg?v=10" alt="" loading="lazy">`;
+   const art=`<img src="img/s${season}/${i}.jpg?v=11" alt="" loading="lazy">`;
    const want=viewing&&own.has(i)&&!myOwn.has(i)?`<span class="want">나 없음${dd[i]?" · 교환 가능":""}</span>`:"";
    const n=dd[i]||0,cnt=n?`<span class="cnt">중복 ${n}</span>`:"";
    const step=!viewing&&own.has(i)?(n?`<div class="dup"><button data-dm="${i}" aria-label="${esc(set.names[i])} 중복 빼기">−</button><b>중복 ${n}장</b><button data-dp="${i}" aria-label="${esc(set.names[i])} 중복 더하기">+</button></div>`:`<div class="dup"><button class="add" data-dp="${i}">+ 중복 추가</button></div>`):"";
