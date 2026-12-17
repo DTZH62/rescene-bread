@@ -107,7 +107,7 @@ footer{color:var(--mute);font-size:13px;margin-top:40px;border-top:1px solid var
 <div class="bars" id="bars"></div>
 </section>
 <div id="list"></div>
-<footer>카드 이름·구성·사진은 팬 정리 사이트(센둥이 팬에디션)에서 가져왔고, 2차는 20장을 번개장터 실물 사진으로 바꿨어요(2·3·7·14·15·24·27·28번은 깨끗한 실물 사진을 못 찾아 팬 사이트 사진 그대로예요). 도시락 카드 이름과 사진도 같은 팬 사이트 자료예요. 공식 발표와 다를 수 있어요. 흐린 카드는 아직 없는 카드, 선명한 카드는 가진 카드예요.</footer>
+<footer>카드 이름·구성은 팬 정리 사이트(센둥이 팬에디션) 자료예요. 사진은 지훈님이 직접 찍은 실물 카드 38장(1차 6장 · 2차 25장 · 도시락 7장)을 먼저 쓰고, 나머지는 번개장터 실물 사진이나 팬 사이트 사진이에요(2차 중 팬 사이트 사진: 2·24·27번). 공식 발표와 다를 수 있어요. 흐린 카드는 아직 없는 카드, 선명한 카드는 가진 카드예요.</footer>
 </div></main>
 <div class="toast" id="toast"></div>
 <script>
@@ -137,7 +137,7 @@ const ownTotal=o=>KEYS.reduce((a,s)=>a+((o&&o["s"+s])||[]).length,0);
 const groupOf=(s,i)=>SETS[s].groups.findIndex(g=>g.ids.includes(i));
 const colorOf=(s,i)=>SETS[s].groups[groupOf(s,i)].c;
 const shown=()=>viewing?others[viewing]||empty():mine;
-const IV="?v=12";
+const IV="?v=13";
 
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
 
