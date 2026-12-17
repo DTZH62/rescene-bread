@@ -137,7 +137,7 @@ const ownTotal=o=>KEYS.reduce((a,s)=>a+((o&&o["s"+s])||[]).length,0);
 const groupOf=(s,i)=>SETS[s].groups.findIndex(g=>g.ids.includes(i));
 const colorOf=(s,i)=>SETS[s].groups[groupOf(s,i)].c;
 const shown=()=>viewing?others[viewing]||empty():mine;
-const IV="?v=13";
+const IV="?v=14";
 
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
 
